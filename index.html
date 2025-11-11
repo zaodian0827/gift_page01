@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>立冬快乐！</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .snowflakes {
+            font-size: 24px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .gift-box {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #FF6B6B, #FF8E53);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .gift-content {
+            display: none;
+            animation: fadeIn 1s ease;
+            margin-top: 30px;
+        }
+
+        .gift-item {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .winter-scene {
+            margin: 20px 0;
+            font-size: 40px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message {
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="snowflakes">❄️❄️❄️</div>
+        <h1>立 冬 快 乐 ！</h1>
+
+        <div class="winter-scene">⛄️</div>
+
+        <div class="gift-box">
+            <p class="message">您收到一份温暖的立冬祝福</p>
+            <button class="btn" onclick="openGift()">点击打开礼物</button>
+
+            <div id="giftContent" class="gift-content">
+                <div class="gift-item">
+                    <strong>🌞 温暖祝福</strong>
+                    <p>愿你这个冬天有暖阳相伴，有热茶暖心</p>
+                </div>
+
+                <div class="gift-item">
+                    <strong>🥟 元气满满</strong>
+                    <p>记得吃饺子，补充能量，温暖过冬</p>
+                </div>
+
+                <div class="gift-item">
+                    <strong>📚 冬日静好</strong>
+                    <p>在安静的冬日里，享受阅读和思考的时光</p>
+                </div>
+
+                <div class="gift-item">
+                    <strong>💝 特别祝福</strong>
+                    <p>冬藏万物，不御铅华不忘初心<br>愿你我都能在这个季节里沉淀、成长</p>
+                </div>
+
+                <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                    <strong>🎁 立冬养生小贴士：</strong>
+                    <p>• 早睡晚起，养精蓄锐<br>• 适当温补，少食生冷<br>• 注意保暖，适度运动</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="winter-scene">🔥🍵</div>
+    </div>
+
+    <script>
+        function openGift() {
+            const giftContent = document.getElementById('giftContent');
+            const btn = document.querySelector('.btn');
+
+            // 显示礼物内容
+            giftContent.style.display = 'block';
+
+            // 改变按钮文字和样式
+            btn.innerHTML = '🎁 礼物已开启！';
+            btn.style.background = 'linear-gradient(45deg, #4ECDC4, #44A08D)';
+            btn.onclick = null;
+            btn.style.cursor = 'default';
+
+            // 添加雪花动画
+            createSnowflakes();
+        }
+
+        function createSnowflakes() {
+            const snowflakes = '❄️🌟✨💫🎇';
+            const container = document.querySelector('.container');
+
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const snow = document.createElement('div');
+                    snow.innerHTML = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+                    snow.style.position = 'fixed';
+                    snow.style.top = '-20px';
+                    snow.style.left = Math.random() * 100 + 'vw';
+                    snow.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    snow.style.animation = `snowFall ${Math.random() * 3 + 2}s linear forwards`;
+                    snow.style.zIndex = '1000';
+
+                    document.body.appendChild(snow);
+
+                    // 动画结束后移除雪花
+                    setTimeout(() => {
+                        snow.remove();
+                    }, 5000);
+                }, i * 200);
+            }
+
+            // 添加雪花下落动画
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes snowFall {
+                    to {
+                        transform: translateY(100vh) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+    </script>
+</body>
+</html>
